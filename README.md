@@ -2,6 +2,10 @@
 
 Property photos to slow camera moves, so a listing gallery feels like a walkthrough. Each photo becomes a 5 second push in, drift or crane made with [tbc/mischief-1](https://openrouter.ai/tbc/mischief-1) on OpenRouter, shown beside the original and labelled "AI camera motion". Then one click joins them into a slideshow of up to 30 s. Twelve photos cost 60 cents.
 
+| The photo (4:3) | AI camera motion: slow push in on the 16:9 crop |
+| --- | --- |
+| ![A made-up stone reading room](docs/photo.jpg) | ![The same room with a slow push in](docs/push-in.gif) |
+
 ## Copy for AI
 
 ```text
