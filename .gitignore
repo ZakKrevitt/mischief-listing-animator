@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+listings/*
+!listings/.gitkeep
+*.log
+.DS_Store
+.impeccable/

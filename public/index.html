@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listing animator</title>
+  <meta name="description" content="Turn property photos into slow camera moves with tbc/mischief-1, beside the originals, and export a 30 second slideshow.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d2621'/%3E%3Crect x='2' y='5' width='12' height='7' fill='%23eef1ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="/">mischief-listing-animator</a>
+    <span class="listing-name" id="listing-name"></span>
+  </header>
+
+  <p class="notice" id="no-key" hidden>No OpenRouter key yet. You can add photos and set their framing for free. To animate, add <code>OPENROUTER_API_KEY</code> to <code>.env</code> and restart <code>npm run dev</code>.</p>
+
+  <!-- Start: add photos -->
+  <main class="start" id="start" hidden>
+    <form class="upload" id="upload" novalidate>
+      <h1>Property photos to slow camera moves</h1>
+      <p class="lede">Each photo becomes a 5 second camera move. The room stays as it is; only the camera moves. You check every clip beside its photo before using it.</p>
+      <label class="field-label" for="photos">Photos</label>
+      <label class="drop" id="drop">
+        <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <span id="drop-text">Choose up to 24 JPEG, PNG or WebP photos, or drop them here</span>
+      </label>
+      <label class="field-label" for="listing-title">Listing name</label>
+      <input id="listing-title" name="name" type="text" autocomplete="off" placeholder="Stone house">
+      <p class="field-error" id="upload-error" role="alert" hidden></p>
+      <button class="primary" id="create" type="submit">Add photos</button>
+    </form>
+    <section class="past" id="past" hidden>
+      <h2>Listings</h2>
+      <ul id="past-list"></ul>
+    </section>
+  </main>
+
+  <!-- A listing -->
+  <main class="work" id="work" hidden>
+    <section class="photos" aria-label="Photos">
+      <ol id="rows"></ol>
+    </section>
+
+    <form class="panel" id="panel" novalidate>
+      <fieldset>
+        <legend>Camera move for every photo</legend>
+        <div class="inline">
+          <label class="sr" for="move-all">Camera move</label>
+          <select id="move-all"></select>
+          <button type="button" class="secondary" id="apply-all">Apply to all</button>
+        </div>
+        <p class="hint" id="keep-room"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Length</legend>
+        <div class="segmented" role="radiogroup" aria-label="Clip length">
+          <label><input type="radio" name="duration" value="3"><span>3 s</span></label>
+          <label><input type="radio" name="duration" value="5" checked><span>5 s</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Quality</legend>
+        <div class="segmented" role="radiogroup" aria-label="Quality">
+          <label><input type="radio" name="resolution" value="480p"><span>480p</span></label>
+          <label><input type="radio" name="resolution" value="720p" checked><span>720p</span></label>
+        </div>
+      </fieldset>
+      <div class="action">
+        <p class="price" id="price" aria-live="polite">&nbsp;</p>
+        <button class="primary" id="animate" type="submit">Animate</button>
+        <button class="secondary" id="stop" type="button" hidden>Stop new clips</button>
+        <p class="run-status" id="run-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="export">
+        <button class="secondary" id="export" type="button" disabled>Export slideshow</button>
+        <p class="hint" id="export-status" role="status" aria-live="polite"></p>
+        <video id="slideshow" controls muted playsinline hidden></video>
+        <a id="slideshow-link" download hidden>Download slideshow.mp4</a>
+      </div>
+    </form>
+  </main>
+
+  <main class="start" id="error" hidden>
+    <h1>The listing could not load</h1>
+    <p id="error-text"></p>
+    <a href="/">Back to listings</a>
+  </main>
+
+  <template id="row-template">
+    <li class="row">
+      <div class="original">
+        <div class="photo-wrap">
+          <div class="crop" tabindex="0" role="slider" aria-label="Crop position, drag or use the arrow keys" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="row-controls">
+          <div class="segmented small" role="radiogroup">
+            <label><input type="radio" value="crop"><span>Crop</span></label>
+            <label><input type="radio" value="pad"><span>Whole photo</span></label>
+          </div>
+          <label class="sr">Camera move</label>
+          <select class="move"></select>
+        </div>
+        <p class="caption"><span class="photo-name"></span></p>
+      </div>
+      <div class="result">
+        <div class="clip-wrap">
+          <video class="clip" muted loop playsinline autoplay hidden></video>
+          <span class="label" hidden>AI camera motion</span>
+        </div>
+        <p class="caption state"></p>
+      </div>
+    </li>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
