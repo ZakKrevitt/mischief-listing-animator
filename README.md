@@ -54,7 +54,7 @@ npm run dev                   # http://localhost:5175
 
 Changing a photo's framing or move marks its clip as out of date, and the price shows only what would be new. Going back to an earlier framing reuses the earlier clip for free.
 
-No photos to try? `npm run make-still` makes the sample, a made-up stone reading room (about $0.14), at `samples/stone-house/reading-room.png`.
+No photos to try? `npm run make-still` makes the sample, a made-up stone reading room (about $0.14), at `samples/stone-house/reading-room.png`, with its prompt and cost in `reading-room.png.json`.
 
 ## From the command line
 

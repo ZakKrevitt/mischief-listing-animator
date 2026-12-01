@@ -1,7 +1,7 @@
 /**
  * Makes the sample room photo with an image model, for trying the kit without photos of your own.
  *
- *   npm run make-still                       writes samples/stone-house/reading-room.png (about $0.14)
+ *   npm run make-still                       writes samples/stone-house/reading-room.png and .png.json (about $0.14)
  *   npm run make-still -- --prompt "..." --out samples/mine.png
  *
  * An existing file is reused and nothing is sent, so running it again never pays twice.
