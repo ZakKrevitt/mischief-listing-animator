@@ -333,3 +333,28 @@ test("server: no key, no paid run", async () => {
   }
 });
 
+
+
+test("simultaneous animate requests start only one paid run", async () => {
+  const root = await temp();
+  let release!: () => void;
+  const held = new Promise<void>((r) => { release = r; });
+  const fake = fakeGenerate();
+  const { server, store } = createApp({ root, hasKey: () => true,
+    animateOverrides: { generate: async (...args) => { await held; return fake.generate(...args); } } });
+  const listing = await store.create("Race", [{ name: "room.jpg", bytes: await room() }]);
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  try {
+    const call = () => fetch(`${base}/api/listings/${listing.id}/animate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ duration: 3, resolution: "480p" }) });
+    const results = await Promise.all([call(), call()]);
+    assert.deepEqual(results.map((r) => r.status).sort(), [202, 409]);
+    release();
+    for (let i = 0; i < 100; i++) {
+      const state = await (await fetch(`${base}/api/listings/${listing.id}`)).json() as { running: boolean };
+      if (!state.running) break;
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    assert.equal(fake.requests.length, 1);
+  } finally { release(); server.close(); }
+});

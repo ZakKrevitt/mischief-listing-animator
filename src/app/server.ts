@@ -134,6 +134,8 @@ export function createApp(opts: ServerOptions = {}) {
         const price = await priceListing(store, listing, settings);
         const controller = new AbortController();
         const entry = { controller, live: listing };
+        // Pricing awaits image reads. Another request may have started while those were running.
+        if (running.has(id!)) throw new HttpError(409, "This listing is already animating.");
         running.set(id!, entry);
         animateListing(store, listing, {
           ...settings,
