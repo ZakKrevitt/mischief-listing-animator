@@ -106,7 +106,6 @@ scripts/               test-run, make-still, check-keys
 test/                  offline tests: mischief is faked
 AGENTS.md              API facts, prices and rules for coding agents
 PROMPT.md              the Copy for AI prompt
-DESIGN.md              the page's direction and states
 ```
 
 `npm test` runs offline (nothing is fetched or billed). `npm run typecheck` checks types. `npm run check-keys` looks for API keys and runs before every push.
